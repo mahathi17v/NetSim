@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NetSim — Network Router Simulator</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSim — Network Routing Protocol &amp; Topology Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -13,10 +16,13 @@
   <!-- TOPBAR -->
   <div class="topbar">
     <div class="logo"><div class="logo-dot"></div>NetSim</div>
-    <div class="topbar-title">Network Router Simulator</div>
+    <div class="topbar-title">Network Routing Protocol &amp; Topology Simulator</div>
+    <div class="topbar-sep"></div>
+    <div class="stat-chip"><span id="node-count">0</span> nodes</div>
+    <div class="stat-chip"><span id="edge-count">0</span> edges</div>
     <div class="topbar-sep"></div>
     <div class="status-bar">
-      <div class="status-led"></div>
+      <div class="status-led" id="status-led"></div>
       <span id="status-text">Ready</span>
     </div>
     <div class="badge badge-teal" id="algo-badge">DVR</div>
@@ -30,8 +36,17 @@
     <div class="panel-section">
       <div class="panel-title">Algorithm</div>
       <div class="algo-tabs">
-        <div class="algo-tab active" onclick="setAlgo('dvr')">Distance Vector</div>
-        <div class="algo-tab" onclick="setAlgo('lsa')">Link State</div>
+        <div class="algo-tab active" id="tab-dvr" onclick="setAlgo('dvr')">Distance Vector<span>Bellman-Ford</span></div>
+        <div class="algo-tab" id="tab-lsa" onclick="setAlgo('lsa')">Link State<span>Dijkstra</span></div>
+      </div>
+    </div>
+
+    <!-- Topology -->
+    <div class="panel-section">
+      <div class="panel-title">Topology</div>
+      <div class="btn-row">
+        <button class="btn btn-blue btn-sm" onclick="loadExampleTopology()">Load Example</button>
+        <button class="btn btn-teal btn-sm" onclick="generateLargeTopology()">Generate 30+ Nodes</button>
       </div>
     </div>
 
@@ -58,7 +73,7 @@
       </div>
       <div class="field">
         <label>Cost</label>
-        <input type="number" id="link-cost" value="1">
+        <input type="number" id="link-cost" value="1" min="1" max="99">
       </div>
       <button class="btn btn-blue" onclick="addLink()">Connect</button>
     </div>
@@ -85,21 +100,21 @@
         <button class="btn btn-blue btn-sm" onclick="runToConverge()">Converge</button>
       </div>
       <div style="height:6px"></div>
-      <button class="btn btn-coral btn-sm" onclick="resetAll()">Reset</button>
+      <button class="btn btn-coral btn-sm" onclick="resetAll()">Reset Everything</button>
     </div>
 
     <!-- DV OPTIONS -->
     <div class="panel-section">
       <div class="panel-title">DV Options</div>
 
-      <button class="btn btn-blue btn-sm" onclick="toggleSplitHorizon()">
-        Split Horizon
+      <button class="btn btn-blue btn-sm" id="btn-split-horizon" onclick="toggleSplitHorizon()">
+        Split Horizon: Off
       </button>
 
       <div style="height:6px"></div>
 
-      <button class="btn btn-purple btn-sm" onclick="togglePoisonReverse()">
-        Poison Reverse
+      <button class="btn btn-purple btn-sm" id="btn-poison-reverse" onclick="togglePoisonReverse()">
+        Poison Reverse: Off
       </button>
     </div>
 
@@ -119,7 +134,7 @@
     </div>
 
     <div class="canvas-hint" id="canvas-hint">
-      Add routers and connect them to start
+      Add routers and connect them to start — or click "Load Example"
     </div>
 
     <div class="tooltip" id="tooltip"></div>
@@ -158,25 +173,25 @@
 <!-- MODAL -->
 <div class="modal-overlay" id="modal" onclick="closeModal(event)">
   <div class="modal">
-    <div class="modal-title">Edit Link</div>
+    <div class="modal-title" id="modal-title">Edit Link</div>
 
     <div class="modal-field">
       <label>Cost</label>
-      <input type="number" id="modal-cost">
+      <input type="number" id="modal-cost" min="1" max="99">
     </div>
 
     <div class="modal-actions">
       <button class="btn btn-teal" onclick="saveModal()">Save</button>
       <button class="btn btn-coral" onclick="deleteModalLink()">Delete</button>
-
-      <!-- ✅ FIXED BUTTONS -->
-      <button class="btn btn-coral" onclick="breakModalLink()">Break Link</button>
-      <button class="btn btn-green" onclick="restoreModalLink()">Restore Link</button>
+      <button class="btn btn-coral" id="modal-break-btn" onclick="breakModalLink()">Break Link</button>
+      <button class="btn btn-green" id="modal-restore-btn" onclick="restoreModalLink()">Restore Link</button>
     </div>
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
 
 </body>
 </html>
