@@ -1,5 +1,7 @@
 # NetSim — Network Routing Protocol & Topology Simulator
 
+🔗 **Live demo:** https://mahathi17v.github.io/NetSim/
+
 An interactive, in-browser simulator for two classic routing protocol families —
 **Distance Vector (Bellman-Ford)** and **Link State (Dijkstra)** — built with
 vanilla JavaScript and the Canvas API. No frameworks, no build step: open
@@ -41,7 +43,17 @@ js/app.js       UI wiring: buttons, mouse events, tables, logs, modal
 
 ## Running it
 
-Just open `index.html` in a browser — everything runs client-side.
+Open the [live demo](https://mahathi17v.github.io/NetSim/), or run it locally —
+just open `index.html` in a browser, everything runs client-side.
+
+### Try it in this order
+1. Click **Load Example** to load a 5-router demo topology
+2. Click **Converge** — routing tables populate on the right
+3. Click the **D–E** link on the canvas → **Break Link**, then click **Step**
+   a few times — watch the badge turn **Count-to-Infinity** as costs climb
+4. Turn on **Split Horizon** or **Poison Reverse**, click **Converge** again —
+   it resolves almost instantly (actual compute time is logged in ms)
+5. Click **Generate 30+ Nodes** to see it handle 32 routers / 100+ edges live
 
 ## Notes
 
